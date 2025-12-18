@@ -1,0 +1,96 @@
+/* Extra styles from original HTML for auth transitions & scrollbar */
+.container-auth {
+  perspective: 1000px;
+}
+
+#auth-toggle {
+  display: none;
+}
+
+.overlay {
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left-content {
+  transform: translateX(-20%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+}
+
+.overlay-right-content {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+}
+
+#auth-toggle:checked ~ .auth-wrapper .overlay {
+  transform: translateX(100%);
+}
+
+#auth-toggle:checked ~ .auth-wrapper .overlay-left-content {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#auth-toggle:checked ~ .auth-wrapper .overlay-right-content {
+  transform: translateX(20%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .auth-wrapper {
+    flex-direction: column;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .form-container {
+    width: 100%;
+    position: relative;
+    height: auto;
+    padding: 2rem;
+  }
+
+  .overlay {
+    display: none;
+  }
+
+  .sign-in-container {
+    display: flex;
+  }
+
+  .sign-up-container {
+    display: none;
+  }
+
+  #auth-toggle:checked ~ .auth-wrapper .sign-in-container {
+    display: none;
+  }
+
+  #auth-toggle:checked ~ .auth-wrapper .sign-up-container {
+    display: flex;
+  }
+}
+
+/* Scrollbar from original HTML (login page) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #322745;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #483762;
+}
